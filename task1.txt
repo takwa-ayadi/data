@@ -1,0 +1,86 @@
+/////////////////////////////////////////////////////////
+// PROBLÈME 1 : Somme des éléments distincts de 2 ensembles
+/////////////////////////////////////////////////////////
+
+Algorithme SommeElementsDistincts
+    Début
+        // Définition des ensembles
+        Ensemble1 ← [3, 1, 7, 9]
+        Ensemble2 ← [2, 4, 1, 9, 3]
+        somme ← 0
+
+        // Vérifier les éléments distincts de Ensemble1
+        Pour i ← 0 à longueur(Ensemble1)-1 faire
+            si Ensemble1[i] n’existe pas dans Ensemble2 alors
+                somme ← somme + Ensemble1[i]
+            fin si
+        Fin Pour
+
+        // Vérifier les éléments distincts de Ensemble2
+        Pour j ← 0 à longueur(Ensemble2)-1 faire
+            si Ensemble2[j] n’existe pas dans Ensemble1 alors
+                somme ← somme + Ensemble2[j]
+            fin si
+        Fin Pour
+
+        Afficher("Somme des éléments distincts = ", somme)
+    Fin
+// Exemple : [3,1,7,9] et [2,4,1,9,3] → éléments distincts = {7,4,2}, somme = 13
+/////////////////////////////////////////////////////////
+// PROBLÈME 2 : Produit scalaire & orthogonalité
+/////////////////////////////////////////////////////////
+
+// a) PROCÉDURE dot_product
+Procédure dot_product(v1, v2, n, ps)
+    ps ← 0
+    Pour i ← 0 à n-1 faire
+        ps ← ps + (v1[i] * v2[i])
+    Fin Pour
+Fin Procédure
+
+
+// b) TESTER L’ORTHOGONALITÉ AVEC LA PROCÉDURE
+Algorithme Orthogonalite
+    Début
+        v1 ← [2, 3]
+        v2 ← [-3, 2]
+        n ← 2
+        ps ← 0
+
+        // Appel de la procédure
+        dot_product(v1, v2, n, ps)
+
+        si ps = 0 alors
+            Afficher("Les vecteurs sont orthogonaux")
+        sinon
+            Afficher("Les vecteurs ne sont pas orthogonaux")
+        fin si
+    Fin
+// Exemple : ps = (2×-3) + (3×2) = -6+6 = 0 → vecteurs orthogonaux
+/////////////////////////////////////////////////////////
+// PROBLÈME 2 (Variante) : Version avec une FONCTION
+/////////////////////////////////////////////////////////
+
+Fonction dot_product(v1, v2, n) retourne entier
+    ps ← 0
+    Pour i ← 0 à n-1 faire
+        ps ← ps + (v1[i] * v2[i])
+    Fin Pour
+    retourner ps
+Fin Fonction
+
+
+Algorithme Orthogonalite_Fonction
+    Début
+        v1 ← [2, 3]
+        v2 ← [-3, 2]
+        n ← 2
+
+        ps ← dot_product(v1, v2, n)
+
+        si ps = 0 alors
+            Afficher("Orthogonaux")
+        sinon
+            Afficher("Non orthogonaux")
+        fin si
+    Fin
